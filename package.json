@@ -1,0 +1,51 @@
+{
+  "name": "dsh-deepsea-intro",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Twelve particle opening experiences (four classics, four Signature editions, four Origin creations) for DeepSeek Harness",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "COMPATIBILITY.md"
+  ],
+  "icon": "./assets/icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/core.test.mjs tests/renderers.test.mjs tests/bundle.test.mjs tests/runtime-gate.test.mjs tests/inject.test.mjs",
+    "preview:capture": "node scripts/capture-previews.mjs",
+    "check": "npm run test && npm run build"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "gifenc": "^1.0.3",
+    "playwright": "^1.56.1"
+  }
+}

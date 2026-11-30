@@ -1,0 +1,12 @@
+node_modules/
+lib/
+assets/boot-inject.js
+assets/whale.svg
+assets/preview-*.gif
+assets/still-*.png
+.tmp_diag/
+*.log
+.DS_Store
+Thumbs.db
+.probe/
+.ppg/
